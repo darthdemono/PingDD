@@ -3,6 +3,7 @@ name: Doxygen Docs (GitHub Pages)
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 concurrency:
@@ -83,18 +84,35 @@ jobs:
 
           test -f html/index.html
 
+      - name: Assemble the site
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The landing page is the front; the Doxygen reference lives under /reference/.
+          mkdir site
+          cp docs/site/index.html site/
+          cp "pic/icon/PingDD Icon Small.png" site/icon.png
+          cp pic/github/Screenshot.png site/screenshot.png
+          mv html site/reference
+          touch site/.nojekyll
+          test -f site/index.html
+          test -f site/reference/index.html
+
       - name: Setup Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: html
+          path: site
 
   deploy:
     name: Deploy to GitHub Pages
     runs-on: ubuntu-latest
     needs: build
+    if: github.event_name != 'pull_request'
     permissions:
       pages: write
       id-token: write
