@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PingDD: check that the port answers, not only the host</title>
+<meta name="description" content="Command line tool in C that checks TCP, UDP and ICMP reachability and measures latency, loss and jitter.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#fbfaf7;--surface:#fff;--ink:#1d1b16;--muted:#5e5a50;--accent:#2f5d50;--accent-ink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#171613;--surface:#211f1b;--ink:#ece9e1;--muted:#aaa598;--accent:#8cc3b0;--accent-ink:#10201b}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main,footer{max-width:46rem;margin:0 auto;padding:2rem 1rem}
+h1{line-height:1.2}
+a{color:var(--accent)}
+pre{background:var(--surface);padding:1rem;overflow-x:auto;border-radius:6px}
+code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.9em}
+img{max-width:100%;height:auto;border-radius:6px}
+.go{display:inline-block;margin:0 1rem 1rem 0;padding:.6rem 1.1rem;background:var(--accent);color:var(--accent-ink);border-radius:4px;text-decoration:none;font-weight:600}
+footer{color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>A host can answer ping while the service on it is dead</h1>
+<p>PingDD checks the port you care about over TCP, UDP or ICMP. It measures how long the connection takes, reports packet loss, jitter and latency spikes, and can log each run as JSON or CSV so you can show later what happened.</p>
+<p><a class="go" href="https://github.com/darthdemono/PingDD/releases/latest">Download</a> <a class="go" href="reference/">Reference</a></p>
+
+<h2>Install</h2>
+<p>Windows:</p>
+<pre><code>winget install -e --id DarthDemono.PingDD</code></pre>
+<p>Linux and Windows builds are on the <a href="https://github.com/darthdemono/PingDD/releases">Releases page</a>. Other systems can build it from <a href="https://github.com/darthdemono/PingDD">the source</a> with a C compiler and <code>make</code>.</p>
+
+<h2>Use</h2>
+<pre><code>pingdd example.com -p 443</code></pre>
+<p><img src="screenshot.png" alt="PingDD printing the connect time for each probe and a summary of minimum, average and maximum"></p>
+</main>
+<footer>Apache 2.0. <a href="https://darthdemono.com/">More from DarthDemono</a></footer>
+</body>
+</html>
