@@ -58,3 +58,5 @@ AGENTS*.md
 CLAUDE*.md
 CODEX*.md
 GEMINI*.md
+handoff/
+.serena/
