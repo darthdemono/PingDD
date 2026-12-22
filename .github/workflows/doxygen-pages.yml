@@ -94,6 +94,13 @@ jobs:
           cp "pic/icon/PingDD Icon Small.png" site/icon.png
           cp pic/github/Screenshot.png site/screenshot.png
           mv html site/reference
+          # Keep old links working: every reference page used to sit at the site root.
+          for page in site/reference/*.html; do
+            name=$(basename "$page")
+            [ "$name" = index.html ] && continue
+            printf '<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="reference/%s"><script>location.replace("reference/%s"+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0; url=reference/%s"></noscript><a href="reference/%s">This page moved</a>\n' "$name" "$name" "$name" "$name" > "site/$name"
+          done
+          test "$(ls site/*.html | wc -l)" = "$(ls site/reference/*.html | wc -l)"
           touch site/.nojekyll
           test -f site/index.html
           test -f site/reference/index.html
